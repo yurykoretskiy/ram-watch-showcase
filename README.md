@@ -1,30 +1,46 @@
 # RAM Watch
 
-I built this macOS menu bar app with AI coding agents to find out why my 8 GB MacBook slowed down while I was working with several agents at once.
+**How do you investigate a slowdown once your Mac is running normally again?**
 
-During one incident, 725 copies of the same process were running on my Mac. Fixing that particular problem left me with a question. What else was happening during a normal working day?
+I built RAM Watch as a personal workaround for intermittent glitches on my 8 GB MacBook. I often had several AI coding agents running at once. When the Mac slowed down, I wanted to know what had changed in the last few minutes.
 
-## What I could see
+## The day I had 725 copies of one process
+
+During one incident, a connector kept launching new copies of the same process. In under three minutes, there were 725 of them.
+
+I removed the connector. That took care of one problem. I still wanted to know what was happening during an ordinary working day, so I kept working on the monitor.
+
+## What I used when the Mac slowed down
 
 <p>
   <img src="light.png" width="48%" alt="RAM Watch in light mode, showing CPU, memory, process groups and free disk space">
   <img src="dark.png" width="48%" alt="The same RAM Watch panel in dark mode with Freeze Guard set to Dry run">
 </p>
 
-*The actual AppKit panel rendered with sample data. These images show the interface, not readings from the incident.*
+*Light and dark views of the native panel. Both use sample data. The 725-process incident is described above.*
 
-When the Mac slowed down, I could mark the moment and come back to the local logs later. That let me compare CPU activity, memory pressure, swap and free disk space around the same time. I could also see which apps were running multiple processes and how much memory they used.
+The button I wanted within reach was **Mark slowdown**. One click added a timestamp to my local logs. I could get back to work and look at the minutes around that marker later.
 
-I built the interface in Swift and AppKit, with C for low-level process measurements. The disk map compares folder sizes across scans. Freeze Guard has a dry run mode that records what it would pause. Those records can't tell me how many freezes, if any, it would have prevented.
+| What I wanted to know | Where I looked |
+| --- | --- |
+| Was one app unusually busy? | CPU activity and the number of processes grouped under each app |
+| Was the Mac struggling with memory? | Memory pressure, compressed memory and swap activity around the marker |
+| Where did the free disk space go? | Changes in folder sizes between disk scans |
 
 ## Why I stopped
 
-After a few weeks I knew more about my workload and what I wanted from my next laptop. I also found existing tools that looked promising enough to try.
+After a few weeks I had a clearer idea of what I needed from my next laptop. I also found existing tools that looked worth trying.
 
-I had evidence that building RAM Watch had helped me. I still didn't know whether anyone else needed it. That's where I stopped development.
+The logs told me a lot about my Mac. They couldn't tell me whether anyone else needed another Mac utility. I stopped development and kept RAM Watch for personal use.
+
+## How I built it
+
+I used AI coding agents to build the menu bar interface in Swift and AppKit, with C for low-level process measurements. The app keeps a rolling seven-day log on the Mac.
+
+I ran Freeze Guard in **Dry run** during the week I reviewed. It logged which processes it would have paused. It paused none, so I can't say it prevented any freezes.
 
 ## Project status
 
-Personal portfolio project. The source code, app and diagnostic logs are private. There are no downloads or planned releases. I'm not accepting contributions.
+This repository documents a personal workaround. The app, source code and diagnostic logs stay private. There are no downloads or planned releases.
 
 Copyright © 2026 Yury Koretskiy. All rights reserved. No reuse license is granted for the text or images beyond rights provided by law or GitHub's terms.
