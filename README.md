@@ -8,7 +8,7 @@ I built RAM Watch as a personal workaround for intermittent glitches on my 8 GB 
 
 During one incident, a connector kept launching new copies of the same process. In under three minutes, there were 725 of them.
 
-I removed the connector. That took care of one problem. I still wanted to know what was happening during an ordinary working day, so I kept working on the monitor.
+Removing the connector took care of that problem. I still wanted to know what was happening during an ordinary working day, so I kept working on the monitor.
 
 ## What I used when the Mac slowed down
 
@@ -37,7 +37,7 @@ The logs told me a lot about my Mac. They couldn't tell me whether anyone else n
 
 I used AI coding agents to build the menu bar interface in Swift and AppKit, with C for low-level process measurements. The app keeps a rolling seven-day log on the Mac.
 
-I ran Freeze Guard in **Dry run** during the week I reviewed. It logged which processes it would have paused. It paused none, so I can't say it prevented any freezes.
+I ran Freeze Guard in **Dry run** during the week I reviewed. It recorded its decisions without pausing any processes. I can't tell from those logs whether it would have prevented a freeze.
 
 ## Project status
 
